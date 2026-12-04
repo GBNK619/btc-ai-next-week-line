@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -13,6 +13,10 @@ function main(): void {
   mkdirSync(outputDir, { recursive: true });
   const entryPath: string = join(outputDir, "entry.txt");
   writeFileSync(entryPath, LINE, "utf8");
+  const readBack: string = readFileSync(entryPath, "utf8");
+  if (readBack !== LINE) {
+    throw new Error("entry.txt does not match the entry line");
+  }
 }
 
 main();
